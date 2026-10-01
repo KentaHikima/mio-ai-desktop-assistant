@@ -1,0 +1,63 @@
+{
+  "name": "mio-alpha",
+  "private": true,
+  "version": "0.13.0",
+  "packageManager": "pnpm@11.19.0",
+  "description": "兄さんの隣にいる会話相手、みお",
+  "author": "Mio Project",
+  "main": "electron/main.cjs",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"wait-on http://localhost:5173 && electron .\"",
+    "dev:web": "vite",
+    "electron": "electron .",
+    "build": "tsc -b && vite build",
+    "pack:dir": "pnpm run build && electron-builder --dir",
+    "dist": "pnpm run build && electron-builder --win",
+    "lint": "eslint .",
+    "test": "node --test electron/*.test.cjs",
+    "test:ui-smoke": "electron scripts/electron-smoke.cjs",
+    "test:soak": "node scripts/soak-test.cjs",
+    "audit:licenses": "node scripts/license-audit.cjs",
+    "release:check": "pnpm run lint && pnpm run test && pnpm run build && pnpm run test:ui-smoke && node scripts/release-check.cjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "openai": "^6.42.0",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.12.3",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "concurrently": "^10.0.1",
+    "electron": "^42.3.0",
+    "electron-builder": "26.15.3",
+    "eslint": "^10.3.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.6.0",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.59.2",
+    "vite": "^8.0.12",
+    "wait-on": "^9.0.10"
+  },
+  "build": {
+    "appId": "jp.mio.desktop",
+    "productName": "みお",
+    "asar": true,
+    "directories": { "output": "release" },
+    "files": ["dist/**/*", "electron/**/*", "public/app-icon.png", "package.json"],
+    "extraResources": [
+      { "from": "docs/TERMS_OF_USE_DRAFT.md", "to": "legal/TERMS_OF_USE_DRAFT.md" },
+      { "from": "docs/PRIVACY_POLICY_DRAFT.md", "to": "legal/PRIVACY_POLICY_DRAFT.md" },
+      { "from": "docs/THIRD_PARTY_NOTICES.md", "to": "legal/THIRD_PARTY_NOTICES.md" },
+      { "from": "docs/UPDATE_GUIDE.md", "to": "legal/UPDATE_GUIDE.md" }
+    ],
+    "win": { "target": "nsis", "icon": "public/app-icon.png" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true }
+  }
+}

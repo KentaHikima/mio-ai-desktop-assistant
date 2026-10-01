@@ -1,0 +1,6 @@
+:root { font-family: "Yu Gothic UI", "Noto Sans JP", sans-serif; color: #3f3540; background: #f6f2f3; font-synthesis: none; }
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .55; }
